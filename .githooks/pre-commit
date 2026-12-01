@@ -1,0 +1,12 @@
+#!/bin/sh
+# Crochet pre-commit : gitleaks lit les fichiers indexés, la version exacte qui part dans le commit.
+# Activation : git config core.hooksPath .githooks
+set -e
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit : gitleaks est introuvable. Installe-le (voir CONTRIBUTING.md)." >&2
+  exit 1
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+gitleaks git --pre-commit --staged --redact --config .gitleaks.toml --exit-code 1 .

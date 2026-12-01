@@ -1,0 +1,21 @@
+# Résultats de scan réels : données personnelles de tiers, jamais dans Git
+scans/
+*.pcap
+*.pcapng
+*.nmap
+*.gnmap
+
+# Captures d'écran brutes : à anonymiser avant tout ajout
+captures/
+
+# Secrets et réglages locaux
+.env
+.env.*
+!.env.example
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

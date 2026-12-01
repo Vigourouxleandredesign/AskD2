@@ -1,0 +1,19 @@
+# Règles gitleaks de SafePlace.
+# Les règles par défaut restent actives ; on ajoute la détection des données réelles de scan.
+# Toute exception ajoutée ici doit être justifiée : elle se voit dans le diff.
+
+title = "SafePlace"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "adresse-mac"
+description = "Adresse MAC : donnée d'un appareil réel, à remplacer par une adresse de documentation (RFC 7042)"
+regex = '''\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b'''
+
+    # Plage réservée à la documentation par la RFC 7042 : 00-00-5E-EF-10-00 à 00-00-5E-EF-10-FF.
+    [[rules.allowlists]]
+    description = "Adresses MAC de documentation (RFC 7042)"
+    regexTarget = "match"
+    regexes = ['''(?i)^00[:-]00[:-]5e[:-]ef[:-]10[:-][0-9a-f]{2}$''']
