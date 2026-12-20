@@ -1,0 +1,13 @@
+{
+  // Règles Markdown de la gate. Exceptions justifiées une par une.
+  "config": {
+    "default": true,
+    // Les longues phrases et les tableaux dépassent 80 caractères : la longueur de ligne n'aide pas la relecture ici.
+    "MD013": false,
+    // Les titres en français se terminent parfois par « ? ».
+    "MD026": { "punctuation": ".,;:!" }
+  },
+  "globs": ["**/*.md"],
+  // Le modèle de PR commence par des sections « ## » : GitHub l'insère sous le titre de la PR.
+  "ignores": ["node_modules/**", ".github/pull_request_template.md"]
+}

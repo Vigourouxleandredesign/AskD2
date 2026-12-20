@@ -1,0 +1,13 @@
+# Dependabot propose une PR quand une action GitHub épinglée a une nouvelle version.
+# Les écosystèmes pip et docker s'ajouteront quand le code et les images arriveront (J1).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Une version doit avoir 7 jours avant d'être proposée : le temps qu'une version piégée soit repérée.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci

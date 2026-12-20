@@ -1,0 +1,81 @@
+# Gate du dépôt AskD2 (ADR-012).
+# 1. gitleaks lit tout l'historique.
+# 2. markdownlint vérifie la forme des fichiers Markdown.
+# 3. zizmor audite la sécurité des workflows GitHub Actions eux-mêmes.
+# Aucun secret, aucune connexion extérieure hors téléchargements épinglés.
+
+name: Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Le jeton GitHub de la CI ne peut que lire le dépôt.
+permissions:
+  contents: read
+
+# Un nouveau push annule le contrôle encore en cours sur la même branche.
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  historique:
+    name: gitleaks (historique)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      # Empreinte du binaire Linux officiel, écrite ici et pas lue sur la page de téléchargement :
+      # un binaire remplacé sur GitHub ne correspond plus, et la CI s'arrête.
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      # Actions épinglées par empreinte de commit : une étiquette peut être déplacée par son auteur.
+      # fetch-depth: 0 : tous les commits, pas seulement le dernier.
+      - name: Récupérer tout l'historique
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Télécharger et vérifier gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+
+      # --redact : un secret trouvé n'est jamais recopié en clair dans les journaux de la CI.
+      - name: Lire l'historique
+        run: ./gitleaks git --config .gitleaks.toml --redact --verbose --exit-code 1 .
+
+  markdown:
+    name: markdownlint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Version exacte : pas de mise à jour silencieuse de l'outil entre deux passages.
+      - name: Vérifier le Markdown
+        run: npx --yes markdownlint-cli2@0.25.0
+
+  workflows:
+    name: zizmor (sécurité des workflows)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # zizmor repère les failles classiques d'un workflow : injection de modèle, actions non épinglées,
+      # jeton trop large, identifiants laissés dans le dépôt cloné. Version exacte, mode hors ligne.
+      - name: Auditer les workflows
+        run: pipx run --spec zizmor==1.33.1 zizmor --offline --format plain .github/workflows

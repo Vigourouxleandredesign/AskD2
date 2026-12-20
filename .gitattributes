@@ -1,0 +1,4 @@
+# Fins de ligne normalisées dans le dépôt
+* text=auto eol=lf
+# Le crochet est un script shell : LF obligatoire, sinon sh ne le lit pas sous Windows
+.githooks/* text eol=lf
