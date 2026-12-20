@@ -1,0 +1,19 @@
+# Secrets : jamais dans Git
+secrets/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Données générées
+*.sqlite
+*.sqlite3
+evals/rapports/
+
+# Système
+.DS_Store
+Thumbs.db
