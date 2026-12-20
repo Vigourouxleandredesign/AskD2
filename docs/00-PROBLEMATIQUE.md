@@ -18,7 +18,7 @@
 | Écart volontaire | Modèle open weight local (Ministral 3 via Ollama) au lieu d'une API distante |
 | Données | Compte Destiny 2 de Léandre, via l'API officielle Bungie |
 | Machine | PC Windows avec Docker Desktop et WSL2, i7, 16 Go de RAM, NVIDIA 8 Go de VRAM, 50 Go libres |
-| Objectif | Montée en compétence en architecture et DevOps, documentée pour un entretien |
+| Objectif | Montée en compétence en architecture et DevOps, chaque choix documenté et justifié |
 
 ---
 

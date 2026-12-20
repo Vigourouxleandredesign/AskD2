@@ -35,7 +35,7 @@ _À rédiger par Léandre._
 
 Matière brute pour les quatre champs ci-dessus, à reformuler.
 
-- 2026-12-08 : Mistral choisi par Léandre : éditeur européen, plus « RGPD friendly », intéressant pour un recruteur de l'administration.
+- 2026-12-08 : Mistral choisi par Léandre : éditeur européen, plus « RGPD friendly », argument de souveraineté pertinent pour le secteur public.
 - 2026-12-08 : Léandre souligne le risque de modèles qui tentent des appels vers l'extérieur ; l'architecture (ADR-008) reste la vraie parade.
 
 ## Challenge agent

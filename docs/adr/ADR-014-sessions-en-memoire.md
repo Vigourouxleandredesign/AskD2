@@ -36,7 +36,7 @@ _À rédiger par Léandre._
 Matière brute pour les quatre champs ci-dessus, à reformuler.
 
 - 2026-12-09 : validé : suffisant ici ; moins proche d'un cas entreprise, compromis à documenter.
-- 2026-12-09 : Léandre propose la révocation pour réduire l'impact, et cite le TOTP comme piste d'entretien (MFA portée par le fournisseur d'identité).
+- 2026-12-09 : Léandre propose la révocation pour réduire l'impact, et cite le TOTP comme piste d'évolution (MFA portée par le fournisseur d'identité).
 
 ## Challenge agent
 

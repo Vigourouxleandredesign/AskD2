@@ -1,8 +1,8 @@
 # Fiches de montée en compétence
 
-Une fiche par notion, écrite au moment où elle est mise en œuvre. Plan de chaque fiche : la notion en trois phrases, pourquoi elle sert ici, comment elle a été mise en place, comment la vérifier, la question d'entretien à laquelle elle répond.
+Une fiche par notion, écrite au moment où elle est mise en œuvre. Plan de chaque fiche : la notion en trois phrases, pourquoi elle sert ici, comment elle a été mise en place, comment la vérifier, la question clé à laquelle elle répond.
 
-| Fiche | Jalon | Question d'entretien |
+| Fiche | Jalon | Question clé |
 | --- | --- | --- |
 | F01 Modèle C4 et ADR | J0 | Comment documentez-vous une architecture et ses choix ? |
 | F02 Modèle de menaces STRIDE | J0 | Quels risques avez-vous identifiés, et lesquels avez-vous acceptés ? |
